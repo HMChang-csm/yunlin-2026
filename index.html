@@ -472,10 +472,10 @@
       <div id="d2" class="day-panel">
         <div class="day-banner">
           <h2>Day 2｜古坑 → 崙背 → 埤頭 → 溪湖 → 竹北</h2>
-          <p>一路沿台 19 線往北不折返，提早吃羊肉爐，預計 19:45 到家。</p>
+          <p>一路沿台 19 線往北不折返，提早吃羊肉爐，預計 19:30 到家。</p>
           <div class="chip-row">
             <span class="chip">🚗 零折返北返</span>
-            <span class="chip">🏠 19:45 到竹北</span>
+            <span class="chip">🏠 19:30 到竹北</span>
           </div>
         </div>
         <div class="day-map-card">
@@ -582,7 +582,7 @@
     <section id="tab-map" class="tab-pane">
       <div class="filter-scroll" id="region-btns">
         <button class="fpill active" onclick="zoomRegion('all', this)">全部區域</button>
-        <button class="fpill" onclick="zoomRegion('douliu', this)">12/25 斗六＆古坑</button>
+        <button class="fpill" onclick="zoomRegion('day1', this)">12/25 虎尾＆古坑</button>
         <button class="fpill" onclick="zoomRegion('north', this)">12/26 崙背＆溪湖</button>
         <button class="fpill" onclick="filterCat('spot', this)">🌿 景點</button>
         <button class="fpill" onclick="filterCat('food', this)">🍜 美食</button>
@@ -615,7 +615,7 @@
       </div>
 
       <div class="info-card">
-        <h3>桃花源餐廳 <span class="cat-pill cat-food">12/25 午</span></h3>
+        <h3>桃花源餐廳 <span class="cat-pill cat-food">斗六備選</span></h3>
         <div class="info-meta">斗六市文化路 646 巷 101 號</div>
         <div class="info-note">江浙／福州中式合菜，有庭園造景與寬敞座位。</div>
         <div class="stop-actions" style="margin-top:8px;">
@@ -690,7 +690,7 @@
       { id: 'fufang',   name: '福芳臺菜（斗六午餐備選）',   day: '斗六備選',            cat: 'food',  lat: 23.7068,  lng: 120.5385, q: '福芳臺菜 斗六', note: '南興街 27 號｜創意台菜合菜。' },
       { id: 'peach',    name: '桃花源餐廳（斗六午餐備選）', day: '斗六備選',            cat: 'food',  lat: 23.7082,  lng: 120.5428, q: '桃花源餐廳 斗六市文化路646巷101號', note: '江浙福州合菜、庭園造景。' },
       { id: 'honey',    name: '蜜蜂故事館',                 day: '12/25 14:50–15:40',  cat: 'spot',  lat: 23.65889, lng: 120.54083, q: '蜜蜂故事館 雲林縣古坑鄉湳子路88號', note: '免門票，玻璃蜂箱牆與蜂巢霜淇淋。' },
-      { id: 'tunnel',   name: '古坑綠色隧道',               day: '12/25 14:50–15:40',  cat: 'spot',  lat: 23.6445,  lng: 120.5603, q: '古坑綠色隧道', note: '週五無市集，人少好推推車。' },
+      { id: 'tunnel',   name: '古坑綠色隧道',               day: '12/25 14:50–15:40',  cat: 'spot',  lat: 23.65929, lng: 120.54098, q: '古坑綠色隧道', note: '週五無市集，人少好推推車。' },
       { id: 'cuihua',   name: '古坑翠華會館',               day: '12/25（五）晚',       cat: 'hotel', lat: 23.6388,  lng: 120.5565, q: '古坑翠華會館 雲林縣古坑鄉南昌路6-26號', note: '30 公頃森林腹地與草坪。' },
       { id: 'rongji',   name: '榮記古早味大腸小腸',         day: '12/25 17:00',        cat: 'food',  lat: 23.6447,  lng: 120.5620, q: '榮記古早味大腸小腸 古坑鄉中山路123號', note: '平日 15:00–18:00，週一休。' },
       { id: 'grandma',  name: '華山阿嬤私房菜（桃之園）',   day: '12/25 18:00',        cat: 'food',  lat: 23.5975,  lng: 120.5945, q: '華山阿嬤私房菜 古坑鄉華山村78-5號', note: '咖啡醬燻桶仔雞、脆筍麵｜05-5900493。' },
@@ -702,7 +702,7 @@
     ];
 
     const ROUTES = {
-      day1: [[24.1780,120.6470],[23.7258,120.4447],[23.725125,120.443386],[23.65889,120.54083],[23.6445,120.5603],[23.6388,120.5565],[23.6447,120.5620],[23.5975,120.5945]],
+      day1: [[24.1780,120.6470],[23.7258,120.4447],[23.725125,120.443386],[23.65889,120.54083],[23.65929,120.54098],[23.6388,120.5565],[23.6447,120.5620],[23.5975,120.5945]],
       day2: [[23.6388,120.5565],[23.7532,120.3548],[23.7608,120.3660],[23.870175,120.459213],[23.95317,120.48605],[24.8390,121.0130]]
     };
 
@@ -820,7 +820,7 @@
       if (btn) btn.classList.add('active');
       if (!map) return;
       if (region === 'all') map.flyTo([23.95, 120.55], 8, { duration: 0.6 });
-      else if (region === 'douliu') map.flyTo([23.655, 120.56], 12, { duration: 0.6 });
+      else if (region === 'day1') map.flyTo([23.66, 120.52], 11, { duration: 0.6 });
       else if (region === 'north') map.flyTo([23.84, 120.43], 11, { duration: 0.6 });
     }
 
