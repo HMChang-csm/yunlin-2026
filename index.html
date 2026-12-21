@@ -178,6 +178,19 @@
     }
     .map-hint { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 8px; }
 
+    /* Inline Day Overview Map */
+    .day-map-card {
+      background: var(--surface); border: 1px solid rgba(56,189,248,0.32);
+      border-radius: 18px; overflow: hidden; margin-bottom: 2px;
+    }
+    .day-map-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 13px; background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid var(--border); font-size: 0.74rem; color: #cbd5e1; font-weight: 800;
+    }
+    .day-map-bar .seq { color: #7dd3fc; font-weight: 700; }
+    .day-map-canvas { width: 100%; height: 225px; z-index: 1; }
+
     /* Food / Info Cards */
     .info-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -255,7 +268,7 @@
         </button>
         <button class="seg-btn active" onclick="switchDay('d1', this)">
           <span class="d-top">12/25 五</span>
-          <span class="d-sub">斗六→古坑</span>
+          <span class="d-sub">虎尾→古坑</span>
         </button>
         <button class="seg-btn" onclick="switchDay('d2', this)">
           <span class="d-top">12/26 六</span>
@@ -267,11 +280,15 @@
       <div id="d0" class="day-panel">
         <div class="day-banner">
           <h2>Day 0｜竹北出發 → 台中逢甲</h2>
-          <p>晚上出發，早點入住休息，隔天 09:00 輕鬆南下。</p>
+          <p>晚上出發，早點入住休息，隔天 10:00 輕鬆南下。</p>
           <div class="chip-row">
             <span class="chip">🚗 約 1h15m</span>
             <span class="chip">🏨 台中逢甲</span>
           </div>
+        </div>
+        <div class="day-map-card">
+          <div class="day-map-bar"><span>當天路線總覽</span><span class="seq">① 竹北 → ② 逢甲</span></div>
+          <div id="dmap-d0" class="day-map-canvas"></div>
         </div>
         <article class="stop-card">
           <div class="stop-top"><span class="time-pill">晚上</span><span class="cat-pill cat-move">出發</span></div>
@@ -287,12 +304,16 @@
       <!-- Day 1 -->
       <div id="d1" class="day-panel active">
         <div class="day-banner">
-          <h2>Day 1｜逢甲 → 斗六 → 古坑</h2>
+          <h2>Day 1｜逢甲 → 虎尾 → 古坑</h2>
           <p>由北往南零折返，連假建議多抓 20–30 分鐘彈性。</p>
           <div class="chip-row">
             <span class="chip">🎄 行憲紀念日連假</span>
             <span class="chip">🏨 古坑翠華會館</span>
           </div>
+        </div>
+        <div class="day-map-card">
+          <div class="day-map-bar"><span>當天路線總覽</span><span class="seq">① 逢甲 → ② 芸彰 → ③ 興隆 → ④ 蜜蜂 → ⑤ 翠華 → ⑥ 榮記 → ⑦ 華山阿嬤</span></div>
+          <div id="dmap-d1" class="day-map-canvas"></div>
         </div>
 
         <article class="stop-card">
@@ -384,6 +405,10 @@
             <span class="chip">🚗 零折返北返</span>
             <span class="chip">🏠 19:45 到竹北</span>
           </div>
+        </div>
+        <div class="day-map-card">
+          <div class="day-map-bar"><span>當天路線總覽</span><span class="seq">① 翠華 → ② 李排骨酥 → ③ 千巧谷 → ④ 台灣穀堡 → ⑤ 巫家 → ⑥ 阿枝 → ⑦ 竹北</span></div>
+          <div id="dmap-d2" class="day-map-canvas"></div>
         </div>
 
         <article class="stop-card">
@@ -633,12 +658,59 @@
       }
     }
 
+    const DAY_OVERVIEWS = {
+      d0: { color: '#38bdf8', ids: ['zhubei', 'fengjia'] },
+      d1: { color: '#38bdf8', ids: ['fengjia', 'yunchang', 'towel', 'honey', 'cuihua', 'rongji', 'grandma'] },
+      d2: { color: '#10b981', ids: ['cuihua', 'lee_rib', 'cow_farm', 'rice_castle', 'dough_museum', 'azhi', 'zhubei'] }
+    };
+    const dayMaps = {};
+    const poiById = Object.fromEntries(POIS.map(p => [p.id, p]));
+
+    function initDayMap(dayId) {
+      if (dayMaps[dayId]) {
+        const entry = dayMaps[dayId];
+        setTimeout(() => {
+          entry.map.invalidateSize();
+          entry.map.fitBounds(entry.coords, { padding: [26, 26] });
+        }, 60);
+        return;
+      }
+      const cfg = DAY_OVERVIEWS[dayId];
+      if (!cfg) return;
+      const pts = cfg.ids.map(id => poiById[id]).filter(Boolean);
+      const coords = pts.map(p => [p.lat, p.lng]);
+      const dm = L.map('dmap-' + dayId, { scrollWheelZoom: false, attributionControl: false });
+      L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW', {
+        subdomains: ['0', '1', '2', '3'], maxZoom: 20
+      }).addTo(dm);
+      L.polyline(coords, { color: cfg.color, weight: 3.5, opacity: 0.9 }).addTo(dm);
+      pts.forEach((p, idx) => {
+        const icon = L.divIcon({
+          className: 'num-pin',
+          html: `<div style="width:24px;height:24px;border-radius:50%;background:${cfg.color};color:#061018;border:2px solid #fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.45);">${idx + 1}</div>`,
+          iconSize: [24, 24], iconAnchor: [12, 12]
+        });
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}`;
+        L.marker([p.lat, p.lng], { icon }).bindPopup(
+          `<div class="pop-title">${idx + 1}. ${p.name}</div><div class="pop-day">${p.day}</div><div class="pop-note">${p.note}</div><a class="pop-nav" href="${gmapsUrl}" target="_blank" rel="noopener">導航 ↗</a>`
+        ).addTo(dm);
+      });
+      dm.fitBounds(coords, { padding: [26, 26] });
+      dayMaps[dayId] = { map: dm, coords };
+      setTimeout(() => dm.invalidateSize(), 120);
+    }
+
     function switchDay(dayId, btn) {
       document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(dayId).classList.add('active');
       document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      initDayMap(dayId);
     }
+
+    window.addEventListener('load', () => {
+      initDayMap('d1');
+    });
 
     function jumpToMap(poiId) {
       const mapBtn = document.querySelector('.bnav-btn[data-tab="tab-map"]');
