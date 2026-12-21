@@ -191,6 +191,41 @@
     .day-map-bar .seq { color: #7dd3fc; font-weight: 700; }
     .day-map-canvas { width: 100%; height: 225px; z-index: 1; }
 
+    /* Distinct Backup Section Styling */
+    .backup-section {
+      margin-top: 10px;
+      background: linear-gradient(180deg, rgba(245,158,11,0.12), rgba(17,27,46,0.92));
+      border: 2px dashed rgba(245,158,11,0.58);
+      border-radius: 20px;
+      padding: 14px;
+    }
+    .backup-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(245,158,11,0.28);
+    }
+    .backup-badge {
+      font-size: 0.78rem; font-weight: 900; color: #0f172a;
+      background: #f59e0b; padding: 3px 10px; border-radius: 999px;
+    }
+    .backup-sub { font-size: 0.76rem; color: #fcd34d; font-weight: 700; }
+    .backup-list { display: grid; gap: 9px; }
+    .backup-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 14px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .backup-item-title { font-size: 0.92rem; font-weight: 900; color: #fef3c7; }
+    .backup-item-desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+    .backup-nav-row { display: flex; gap: 7px; margin-top: 4px; }
+    .backup-nav-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.76rem; font-weight: 800; color: #fcd34d;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.4);
+      padding: 5px 10px; border-radius: 10px; cursor: pointer; font-family: inherit;
+    }
+
     /* Food / Info Cards */
     .info-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -385,15 +420,35 @@
           </div>
         </article>
 
-        <article class="stop-card" style="border-style:dashed;border-color:rgba(148,163,184,0.32);">
-          <div class="stop-top"><span class="time-pill" style="color:#cbd5e1;border-color:rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);">12/25 備選</span><span class="cat-pill cat-spot">冷門順遊</span></div>
-          <div class="stop-title">人少備選點（可依體力替換）</div>
-          <div class="stop-desc">
-            • <strong>奶奶的熊毛巾故事館</strong>（虎尾埒內里 84 號，就在興隆隔壁）：免門票，人更少、有兒童戲沙坑與小草地。<br>
-            • <strong>福祿壽觀光酒廠</strong>（古坑中山路 11 號）：免門票、09:00–17:30，清幽冷門，有農村文物館＋戶外溜滑梯。<br>
-            • <strong>大同醬油黑金釀造館</strong>（斗六）：免門票、人潮少，醬油膏 DIY 需提前 2 天預約。
+        <section class="backup-section">
+          <div class="backup-head">
+            <span class="backup-badge">💡 12/25 備選景點</span>
+            <span class="backup-sub">不走主線可隨時替換</span>
           </div>
-        </article>
+          <div class="backup-list">
+            <div class="backup-item">
+              <div class="backup-item-title">奶奶的熊毛巾故事館（虎尾）</div>
+              <div class="backup-item-desc">就在興隆隔壁（埒內里 84 號），免門票，人更少、有兒童戲沙坑與小草地。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=奶奶的熊毛巾故事館" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+            <div class="backup-item">
+              <div class="backup-item-title">福祿壽觀光酒廠（古坑）</div>
+              <div class="backup-item-desc">中山路 11 號，免門票（09:00–17:30），清幽冷門，有農村文物館＋戶外溜滑梯。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=福祿壽觀光酒廠+古坑" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+            <div class="backup-item">
+              <div class="backup-item-title">大同醬油黑金釀造館（斗六）</div>
+              <div class="backup-item-desc">免門票、人潮少，醬油膏 DIY 需提前 2 天預約。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=大同醬油黑金釀造館" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- Day 2 -->
@@ -407,7 +462,7 @@
           </div>
         </div>
         <div class="day-map-card">
-          <div class="day-map-bar"><span>當天路線總覽</span><span class="seq">① 翠華 → ② 李排骨酥 → ③ 千巧谷 → ④ 台灣穀堡 → ⑤ 巫家 → ⑥ 阿枝 → ⑦ 竹北</span></div>
+          <div class="day-map-bar"><span>當天路線總覽</span><span class="seq">① 翠華 → ② 李排骨酥 → ③ 千巧谷 → ④ 台灣穀堡 → ⑤ 阿枝 → ⑥ 竹北</span></div>
           <div id="dmap-d2" class="day-map-canvas"></div>
         </div>
 
@@ -439,7 +494,7 @@
         </article>
 
         <article class="stop-card">
-          <div class="stop-top"><span class="time-pill">14:30–15:30</span><span class="cat-pill cat-spot">觀光工廠</span></div>
+          <div class="stop-top"><span class="time-pill">14:30–16:00</span><span class="cat-pill cat-spot">觀光工廠</span></div>
           <div class="stop-title">台灣穀堡（免門票｜全室內）</div>
           <div class="stop-desc">崙背往北 <span class="dist-inline">約 25 分</span>。週六 08:00–18:00，互動投影稻田、米球池、米食展區，可報名爆米香／米餅烘焙 DIY，人潮較少好逛。</div>
           <div class="stop-actions">
@@ -450,20 +505,9 @@
         </article>
 
         <article class="stop-card">
-          <div class="stop-top"><span class="time-pill">15:50–16:45</span><span class="cat-pill cat-spot">景點</span></div>
-          <div class="stop-title">巫家捏麵館（免門票參觀）</div>
-          <div class="stop-desc">彰化溪湖 <span class="dist-inline">距阿枝約 5–10 分</span>。週六 09:30–18:00，捏麵人 DIY（約 NT$150）、小型溜滑梯與小火車，安靜好停車。</div>
-          <div class="stop-actions">
-            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=巫家捏麵館+溪湖" target="_blank" rel="noopener">🧭 導航</a>
-            <a class="act-btn act-tel" href="tel:048850227">📞 電話</a>
-            <button class="act-btn" onclick="jumpToMap('dough_museum')">🗺️ 看地圖</button>
-          </div>
-        </article>
-
-        <article class="stop-card">
-          <div class="stop-top"><span class="time-pill">17:00–18:15</span><span class="cat-pill cat-food">晚餐</span></div>
+          <div class="stop-top"><span class="time-pill">16:45–18:00</span><span class="cat-pill cat-food">晚餐</span></div>
           <div class="stop-title">溪湖阿枝羊肉店</div>
-          <div class="stop-desc">10:30–20:00（週三休），附停車場與大圓桌。提早 17:00 入座避開連假排隊。</div>
+          <div class="stop-desc">距台灣穀堡 <span class="dist-inline">約 15 分</span>。10:30–20:00（週三休），附停車場與大圓桌。提早 16:45 入座避開連假排隊。</div>
           <div class="stop-actions">
             <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=溪湖阿枝羊肉店" target="_blank" rel="noopener">🧭 導航</a>
             <a class="act-btn act-tel" href="tel:048815372">📞 問候位</a>
@@ -471,20 +515,49 @@
         </article>
 
         <article class="stop-card">
-          <div class="stop-top"><span class="time-pill">18:15–19:45</span><span class="cat-pill cat-move">返程</span></div>
+          <div class="stop-top"><span class="time-pill">18:00–19:30</span><span class="cat-pill cat-move">返程</span></div>
           <div class="stop-title">國道 1 號北返竹北</div>
-          <div class="stop-desc">車程 <span class="dist-inline">約 1 小時 30 分</span>，預計 19:45 到家。</div>
+          <div class="stop-desc">車程 <span class="dist-inline">約 1 小時 30 分</span>，預計 19:30 到家。</div>
         </article>
 
-        <article class="stop-card" style="border-style:dashed;border-color:rgba(148,163,184,0.32);">
-          <div class="stop-top"><span class="time-pill" style="color:#cbd5e1;border-color:rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);">12/26 備選</span><span class="cat-pill cat-spot">冷門順遊</span></div>
-          <div class="stop-title">人少備選點（可依體力替換）</div>
-          <div class="stop-desc">
-            • <strong>二崙故事屋</strong>（雲林二崙，距崙背約 10 分）：日治木造老宿舍改建，人極少、有繪本與寧靜庭院。<br>
-            • <strong>與你蕨緣</strong>（彰化埤頭）：免門票千坪鹿角蕨農場，清幽冷門、設有兒童遊戲區。<br>
-            • <strong>溪湖糖廠</strong>（彰化溪湖）：如果想搭週六五分車（16:00 班次）＋吃台糖枝仔冰，可替換巫家捏麵館。
+        <section class="backup-section">
+          <div class="backup-head">
+            <span class="backup-badge">💡 12/26 備選景點</span>
+            <span class="backup-sub">覺得不夠或想換口味再加</span>
           </div>
-        </article>
+          <div class="backup-list">
+            <div class="backup-item">
+              <div class="backup-item-title">巫家捏麵館（溪湖｜距阿枝 5–10 分）</div>
+              <div class="backup-item-desc">免費參觀（週六 09:30–18:00），捏麵人 DIY（約 NT$150）、小型溜滑梯與小火車，安靜好停車。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=巫家捏麵館+溪湖" target="_blank" rel="noopener">🧭 導航</a>
+                <a class="backup-nav-btn" href="tel:048850227">📞 電話</a>
+                <button class="backup-nav-btn" onclick="jumpToMap('dough_museum')">🗺️ 地圖</button>
+              </div>
+            </div>
+            <div class="backup-item">
+              <div class="backup-item-title">二崙故事屋（雲林二崙｜距崙背約 10 分）</div>
+              <div class="backup-item-desc">日治木造老宿舍改建，人極少、有繪本閱覽與寧靜庭院。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=二崙故事屋" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+            <div class="backup-item">
+              <div class="backup-item-title">與你蕨緣（彰化埤頭）</div>
+              <div class="backup-item-desc">免門票千坪鹿角蕨農場，清幽冷門、設有兒童遊戲區。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=與你蕨緣+埤頭" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+            <div class="backup-item">
+              <div class="backup-item-title">溪湖糖廠（彰化溪湖）</div>
+              <div class="backup-item-desc">想搭週六五分車（16:00 班次）＋吃台糖枝仔冰可來這裡。</div>
+              <div class="backup-nav-row">
+                <a class="backup-nav-btn" href="https://www.google.com/maps/search/?api=1&query=溪湖糖廠" target="_blank" rel="noopener">🧭 導航</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -605,14 +678,14 @@
       { id: 'grandma',  name: '華山阿嬤私房菜（桃之園）',   day: '12/25 18:00',        cat: 'food',  lat: 23.5975,  lng: 120.5945, q: '華山阿嬤私房菜 古坑鄉華山村78-5號', note: '咖啡醬燻桶仔雞、脆筍麵｜05-5900493。' },
       { id: 'lee_rib',      name: '李排骨酥（崙背總店）',       day: '12/26 11:00–12:15',  cat: 'food',  lat: 23.7532,   lng: 120.3548,  q: '李排骨酥 崙背鄉建國路16號', note: '13:30 收攤；順吃阿火肉圓。' },
       { id: 'cow_farm',     name: '千巧谷牛樂園牧場',           day: '12/26 12:30–14:00',  cat: 'spot',  lat: 23.7608,   lng: 120.3660,  q: '千巧谷牛樂園牧場 崙背鄉東興路182之32號', note: '免門票，餵乳牛、沙坑、鮮奶霜淇淋。' },
-      { id: 'rice_castle',  name: '台灣穀堡（埤頭）',           day: '12/26 14:30–15:30',  cat: 'spot',  lat: 23.870175, lng: 120.459213, q: '台灣穀堡 彰化縣埤頭鄉彰水路二段526號', note: '免門票全室內，米球池、互動投影、爆米香 DIY｜04-8926088。' },
-      { id: 'dough_museum', name: '巫家捏麵館（溪湖）',         day: '12/26 15:50–16:45',  cat: 'spot',  lat: 23.972123, lng: 120.477883, q: '巫家捏麵館 彰化縣溪湖鎮彰水路四段439巷151號', note: '免費參觀＋捏麵人 DIY（約 NT$150）、小火車溜滑梯｜04-8850227。' },
-      { id: 'azhi',         name: '溪湖阿枝羊肉店',             day: '12/26 17:00–18:15',  cat: 'food',  lat: 23.95317,  lng: 120.48605,  q: '溪湖阿枝羊肉店 溪湖鎮忠溪路226號', note: '10:30–20:00（週三休）｜04-8815372。' }
+      { id: 'rice_castle',  name: '台灣穀堡（埤頭）',           day: '12/26 14:30–16:00',  cat: 'spot',  lat: 23.870175, lng: 120.459213, q: '台灣穀堡 彰化縣埤頭鄉彰水路二段526號', note: '免門票全室內，米球池、互動投影、爆米香 DIY｜04-8926088。' },
+      { id: 'dough_museum', name: '巫家捏麵館（備選）',         day: '12/26 備選',         cat: 'spot',  lat: 23.972123, lng: 120.477883, q: '巫家捏麵館 彰化縣溪湖鎮彰水路四段439巷151號', note: '免費參觀＋捏麵人 DIY（約 NT$150）、小火車溜滑梯｜04-8850227。' },
+      { id: 'azhi',         name: '溪湖阿枝羊肉店',             day: '12/26 16:45–18:00',  cat: 'food',  lat: 23.95317,  lng: 120.48605,  q: '溪湖阿枝羊肉店 溪湖鎮忠溪路226號', note: '10:30–20:00（週三休）｜04-8815372。' }
     ];
 
     const ROUTES = {
       day1: [[24.1788,120.6462],[23.7258,120.4447],[23.725125,120.443386],[23.65889,120.54083],[23.6445,120.5603],[23.6388,120.5565],[23.6447,120.5620],[23.5975,120.5945]],
-      day2: [[23.6388,120.5565],[23.7532,120.3548],[23.7608,120.3660],[23.870175,120.459213],[23.972123,120.477883],[23.95317,120.48605],[24.8390,121.0130]]
+      day2: [[23.6388,120.5565],[23.7532,120.3548],[23.7608,120.3660],[23.870175,120.459213],[23.95317,120.48605],[24.8390,121.0130]]
     };
 
     let map = null;
@@ -661,7 +734,7 @@
     const DAY_OVERVIEWS = {
       d0: { color: '#38bdf8', ids: ['zhubei', 'fengjia'] },
       d1: { color: '#38bdf8', ids: ['fengjia', 'yunchang', 'towel', 'honey', 'cuihua', 'rongji', 'grandma'] },
-      d2: { color: '#10b981', ids: ['cuihua', 'lee_rib', 'cow_farm', 'rice_castle', 'dough_museum', 'azhi', 'zhubei'] }
+      d2: { color: '#10b981', ids: ['cuihua', 'lee_rib', 'cow_farm', 'rice_castle', 'azhi', 'zhubei'] }
     };
     const dayMaps = {};
     const poiById = Object.fromEntries(POIS.map(p => [p.id, p]));
