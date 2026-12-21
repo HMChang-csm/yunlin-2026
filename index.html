@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>2026 雲林古坑聖誕親子行 · 手機手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #111b2e;
+      --surface-2: #192640;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Mobile Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 800;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+    .topbar-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .brand-title { font-size: 0.98rem; font-weight: 900; color: #fff; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .date-badge {
+      font-size: 0.72rem; font-weight: 800; color: #6ee7b7;
+      background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Main Content Container */
+    .wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 18px; }
+    .tab-pane { display: none; animation: fadeUp 0.18s ease-out; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Alert Card */
+    .alert {
+      background: rgba(244, 63, 94, 0.13);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fecdd3;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .alert strong { color: #fda4af; }
+
+    /* Segmented Control (Days) */
+    .seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px; border-radius: 14px; margin-bottom: 14px;
+    }
+    .seg-btn {
+      cursor: pointer; border: none; background: transparent;
+      color: var(--muted); font-family: inherit; font-weight: 800;
+      padding: 9px 6px; border-radius: 10px; transition: all 0.16s;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+    .seg-btn .d-top { font-size: 0.84rem; }
+    .seg-btn .d-sub { font-size: 0.68rem; font-weight: 600; opacity: 0.85; }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #fff; box-shadow: 0 3px 12px rgba(2,132,199,0.35);
+    }
+
+    /* Day Summary Banner */
+    .day-banner {
+      background: linear-gradient(135deg, #10253f, #0f2f2b);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 18px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .day-banner h2 { font-size: 1.05rem; font-weight: 900; color: #fff; }
+    .day-banner p { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      font-size: 0.72rem; font-weight: 700; color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    /* Timeline Stop Cards */
+    .day-panel { display: none; }
+    .day-panel.active { display: grid; gap: 11px; }
+    .stop-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px 15px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stop-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .time-pill {
+      font-size: 0.78rem; font-weight: 900; color: #6ee7b7;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
+      padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    }
+    .cat-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 8px;
+    }
+    .cat-spot { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .cat-food { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .cat-hotel { background: rgba(168,85,247,0.16); color: #d8b4fe; }
+    .cat-move { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .stop-title { font-size: 1.02rem; font-weight: 900; color: #fff; line-height: 1.3; }
+    .stop-desc { font-size: 0.87rem; color: #cbd5e1; line-height: 1.55; }
+    .warn-inline {
+      display: inline-block; font-size: 0.74rem; font-weight: 800;
+      color: #fda4af; background: rgba(244,63,94,0.18); border: 1px solid rgba(244,63,94,0.4);
+      padding: 1px 7px; border-radius: 6px; margin-left: 2px;
+    }
+    .dist-inline {
+      display: inline-block; font-size: 0.74rem; font-weight: 800;
+      color: #7dd3fc; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.35);
+      padding: 1px 7px; border-radius: 6px;
+    }
+    .stop-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .act-btn {
+      flex: 1 1 auto; min-height: 40px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border-radius: 12px; font-size: 0.82rem; font-weight: 800; font-family: inherit;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: #e2e8f0;
+      padding: 8px 12px; transition: transform 0.12s;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-nav {
+      background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc;
+    }
+    .act-tel {
+      background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7;
+    }
+
+    /* Map Tab */
+    .filter-scroll {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+    .fpill {
+      flex: 0 0 auto; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 0.78rem;
+      padding: 7px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .fpill.active {
+      background: linear-gradient(135deg, #059669, #0284c7); border-color: transparent; color: #fff;
+    }
+    #trip-map {
+      width: 100%; height: calc(100vh - 255px); min-height: 360px; max-height: 600px;
+      border-radius: 18px; border: 1px solid var(--border); z-index: 1;
+    }
+    .map-hint { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 8px; }
+
+    /* Food / Info Cards */
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 15px; margin-bottom: 10px;
+    }
+    .info-card h3 { font-size: 0.96rem; font-weight: 900; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .info-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .info-note { font-size: 0.84rem; color: #cbd5e1; margin-top: 6px; }
+
+    /* Checklist */
+    .prog-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 15px; margin-bottom: 12px;
+    }
+    .prog-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 8px; }
+    .prog-bar { height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.2s; }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 15px; margin-bottom: 10px;
+      cursor: pointer; font-size: 0.9rem; color: #e2e8f0;
+    }
+    .check-card input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
+    .check-card.done { opacity: 0.52; text-decoration: line-through; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(11, 18, 32, 0.96); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .bnav-btn {
+      cursor: pointer; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-weight: 800; font-size: 0.72rem;
+      padding: 6px 4px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .bnav-btn .ico { font-size: 1.25rem; line-height: 1; }
+    .bnav-btn.active { color: #fff; background: rgba(56, 189, 248, 0.16); }
+
+    /* Popup Styles */
+    .pop-title { font-weight: 900; font-size: 0.95rem; color: #0f172a; }
+    .pop-day { font-size: 0.75rem; font-weight: 700; color: #0284c7; margin: 2px 0 4px; }
+    .pop-note { font-size: 0.8rem; color: #334155; margin-bottom: 8px; }
+    .pop-nav {
+      display: inline-block; background: #0284c7; color: #fff !important;
+      font-size: 0.76rem; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot-live"></span>
+        <div>
+          <div class="brand-title">雲林古坑親子自駕</div>
+          <div class="brand-sub">2 歲・4 歲・8 歲｜零折返</div>
+        </div>
+      </div>
+      <div class="date-badge">12/24–12/26</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ========== TAB 1: 行程 ========== -->
+    <section id="tab-plan" class="tab-pane active">
+      <div class="seg">
+        <button class="seg-btn" onclick="switchDay('d0', this)">
+          <span class="d-top">12/24 四</span>
+          <span class="d-sub">逢甲住宿</span>
+        </button>
+        <button class="seg-btn active" onclick="switchDay('d1', this)">
+          <span class="d-top">12/25 五</span>
+          <span class="d-sub">斗六→古坑</span>
+        </button>
+        <button class="seg-btn" onclick="switchDay('d2', this)">
+          <span class="d-top">12/26 六</span>
+          <span class="d-sub">崙背→溪湖</span>
+        </button>
+      </div>
+
+      <!-- Day 0 -->
+      <div id="d0" class="day-panel">
+        <div class="day-banner">
+          <h2>Day 0｜竹北出發 → 台中逢甲</h2>
+          <p>晚上出發，早點入住休息，隔天 09:00 輕鬆南下。</p>
+          <div class="chip-row">
+            <span class="chip">🚗 約 1h15m</span>
+            <span class="chip">🏨 台中逢甲</span>
+          </div>
+        </div>
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">晚上</span><span class="cat-pill cat-move">出發</span></div>
+          <div class="stop-title">竹北出發 → 台中逢甲住宿</div>
+          <div class="stop-desc">走國道南下台中 <span class="dist-inline">約 1 小時 15 分</span>，入住逢甲周邊休息。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=逢甲商圈" target="_blank" rel="noopener">🧭 導航逢甲</a>
+            <button class="act-btn" onclick="jumpToMap('fengjia')">🗺️ 在地圖上看</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Day 1 -->
+      <div id="d1" class="day-panel active">
+        <div class="day-banner">
+          <h2>Day 1｜逢甲 → 斗六 → 古坑</h2>
+          <p>由北往南零折返，連假建議多抓 20–30 分鐘彈性。</p>
+          <div class="chip-row">
+            <span class="chip">🎄 行憲紀念日連假</span>
+            <span class="chip">🏨 古坑翠華會館</span>
+          </div>
+        </div>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">10:00–11:15</span><span class="cat-pill cat-move">出發</span></div>
+          <div class="stop-title">逢甲出發 → 雲林虎尾</div>
+          <div class="stop-desc">國道南下前往虎尾 <span class="dist-inline">約 50–55 分</span>（連假多抓一點彈性）。</div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">11:30–12:45</span><span class="cat-pill cat-food">午餐</span></div>
+          <div class="stop-title">芸彰牧場 虎尾創始店（溫體牛肉鍋）</div>
+          <div class="stop-desc">雲林最具代表性的台灣溫體牛！蔬菜大骨清甜湯頭涮牛肉片、牛滷肉飯、鹽酥牛肋條、手工牛肉丸（11:00–14:00，週一休，連假建議訂位）。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=芸彰牧場+虎尾創始店" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:056333825">📞 訂位</a>
+            <button class="act-btn" onclick="jumpToMap('yunchang')">🗺️ 看地圖</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">13:00–14:15</span><span class="cat-pill cat-spot">觀光工廠</span></div>
+          <div class="stop-title">興隆毛巾觀光工廠（免門票）</div>
+          <div class="stop-desc">就在芸彰牧場旁邊 <span class="dist-inline">車程約 2–5 分</span>！每日 08:00–18:00，有造型可愛的動物與蛋糕毛巾展示、可參加毛巾 DIY 手作（備選：斗六順路的<strong>雅聞峇里海岸觀光工廠</strong>可挖沙，或<strong>大同醬油黑金釀造館</strong>）。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=興隆毛巾觀光工廠" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:056220559">📞 電話</a>
+            <button class="act-btn" onclick="jumpToMap('towel')">🗺️ 看地圖</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">14:40–15:35</span><span class="cat-pill cat-spot">景點</span></div>
+          <div class="stop-title">蜜蜂故事館 ＋ 古坑綠色隧道</div>
+          <div class="stop-desc">虎尾往東南 <span class="dist-inline">約 25 分</span>。免門票看玻璃蜂箱牆、吃蜂巢霜淇淋；週五綠色隧道無市集，人少清幽、大草皮好推推車。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=蜜蜂故事館+雲林縣古坑鄉湳子路88號" target="_blank" rel="noopener">🧭 導航</a>
+            <button class="act-btn" onclick="jumpToMap('honey')">🗺️ 看地圖</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">15:45–17:00</span><span class="cat-pill cat-hotel">住宿</span></div>
+          <div class="stop-title">古坑翠華會館 Check-in 休息</div>
+          <div class="stop-desc">放行李、休息，園區有 30 公頃森林腹地。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=古坑翠華會館+雲林縣古坑鄉南昌路6-26號" target="_blank" rel="noopener">🧭 導航</a>
+            <button class="act-btn" onclick="jumpToMap('cuihua')">🗺️ 看地圖</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">17:00–17:45</span><span class="cat-pill cat-food">點心</span></div>
+          <div class="stop-title">榮記古早味大腸小腸 ＋ 古坑米糕</div>
+          <div class="stop-desc">60 年老店（中山路 123 號），週一休 <span class="warn-inline">18:00 收攤</span>。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=榮記古早味大腸小腸+古坑" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:0927712728">📞 撥電話</a>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">18:00–19:30</span><span class="cat-pill cat-food">晚餐</span></div>
+          <div class="stop-title">華山阿嬤私房菜（桃之園）</div>
+          <div class="stop-desc">招牌咖啡醬燻桶仔雞、手削脆筍麵、狗尾草雞湯（開車直達免爬華山步道，連假建議先訂位）。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=華山阿嬤私房菜+古坑" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:055900493">📞 訂位</a>
+            <button class="act-btn" onclick="jumpToMap('grandma')">🗺️ 看地圖</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Day 2 -->
+      <div id="d2" class="day-panel">
+        <div class="day-banner">
+          <h2>Day 2｜古坑 → 崙背 → 溪湖 → 竹北</h2>
+          <p>一路往北不折返，提早吃羊肉爐，預計 19:30 回到家。</p>
+          <div class="chip-row">
+            <span class="chip">🚗 零折返北返</span>
+            <span class="chip">🏠 19:30 到竹北</span>
+          </div>
+        </div>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">09:30–10:30</span><span class="cat-pill cat-hotel">退房</span></div>
+          <div class="stop-title">翠華會館園區放風＋退房</div>
+          <div class="stop-desc">早上在園區草坪與兒童遊戲區活動後輕鬆退房，出發往崙背 <span class="dist-inline">約 40–45 分</span>。</div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">11:30–13:00</span><span class="cat-pill cat-food">午餐</span></div>
+          <div class="stop-title">崙背在地小吃：李排骨酥</div>
+          <div class="stop-desc">60 年老店、雲林 100 碗推薦 <span class="warn-inline">13:30 收攤</span>。早點到免排隊，順吃附近 <strong>阿火肉圓</strong>（備案：張記黃牛肉）。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=李排骨酥+崙背鄉建國路16號" target="_blank" rel="noopener">🧭 導航</a>
+            <button class="act-btn" onclick="jumpToMap('lee_rib')">🗺️ 看地圖</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">13:45–15:45</span><span class="cat-pill cat-spot">景點</span></div>
+          <div class="stop-title">千巧谷牛樂園牧場（免門票）</div>
+          <div class="stop-desc">假日 09:00–20:00，餵乳牛、餵魚鴨、沙坑、小火車、鮮奶霜淇淋。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=千巧谷牛樂園牧場" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:056969845">📞 電話</a>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">16:40–18:00</span><span class="cat-pill cat-food">晚餐</span></div>
+          <div class="stop-title">溪湖阿枝羊肉店</div>
+          <div class="stop-desc">距崙背 <span class="dist-inline">約 50 分</span>。10:30–20:00（週三休），附停車場與大圓桌。提早 16:40 入座避開排隊。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=溪湖阿枝羊肉店" target="_blank" rel="noopener">🧭 導航</a>
+            <a class="act-btn act-tel" href="tel:048815372">📞 問候位</a>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">18:00–19:30</span><span class="cat-pill cat-move">返程</span></div>
+          <div class="stop-title">國道 1 號北返竹北</div>
+          <div class="stop-desc">車程 <span class="dist-inline">約 1 小時 30 分</span>，預計 19:30 到家。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: 地圖 ========== -->
+    <section id="tab-map" class="tab-pane">
+      <div class="filter-scroll" id="region-btns">
+        <button class="fpill active" onclick="zoomRegion('all', this)">全部區域</button>
+        <button class="fpill" onclick="zoomRegion('douliu', this)">12/25 斗六＆古坑</button>
+        <button class="fpill" onclick="zoomRegion('north', this)">12/26 崙背＆溪湖</button>
+        <button class="fpill" onclick="filterCat('spot', this)">🌿 景點</button>
+        <button class="fpill" onclick="filterCat('food', this)">🍜 美食</button>
+        <button class="fpill" onclick="filterCat('hotel', this)">🏨 住宿</button>
+        <button class="fpill" onclick="filterCat('all', this)">顯示全部</button>
+      </div>
+      <div id="trip-map"></div>
+      <div class="map-hint">藍虛線：12/25 路線｜綠實線：12/26 路線｜點圖釘可直接導航</div>
+    </section>
+
+    <!-- ========== TAB 3: 美食速查 ========== -->
+    <section id="tab-food" class="tab-pane">
+      <div class="info-card">
+        <h3>芸彰牧場 虎尾創始店 <span class="cat-pill cat-food">12/25 午</span></h3>
+        <div class="info-meta">虎尾鎮光復路 370 號｜11:00–14:00、17:00–21:00（週一休）</div>
+        <div class="info-note">台灣溫體牛肉鍋、牛滷肉飯、鹽酥牛肋條、手工牛肉丸（連假建議訂位）。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=芸彰牧場+虎尾創始店" target="_blank" rel="noopener">🧭 導航</a>
+          <a class="act-btn act-tel" href="tel:056333825">📞 05-6333825</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>福芳臺菜 <span class="cat-pill cat-food">斗六備選</span></h3>
+        <div class="info-meta">斗六市南興街 27 號</div>
+        <div class="info-note">創意台菜合菜，招牌芭樂豬、鐵板番茄咕溜蛋、砂鍋魚頭。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=福芳臺菜+斗六" target="_blank" rel="noopener">🧭 導航</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>桃花源餐廳 <span class="cat-pill cat-food">12/25 午</span></h3>
+        <div class="info-meta">斗六市文化路 646 巷 101 號</div>
+        <div class="info-note">江浙／福州中式合菜，有庭園造景與寬敞座位。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=桃花源餐廳+斗六" target="_blank" rel="noopener">🧭 導航</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>榮記古早味大腸小腸 <span class="cat-pill cat-food">12/25 點心</span></h3>
+        <div class="info-meta">古坑鄉中山路 123 號｜平日 15:00–18:00（週一休）</div>
+        <div class="info-note">60 年老店，18:00 前要到；順買古坑米糕。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=榮記古早味大腸小腸+古坑" target="_blank" rel="noopener">🧭 導航</a>
+          <a class="act-btn act-tel" href="tel:0927712728">📞 0927-712-728</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>華山阿嬤私房菜（桃之園） <span class="cat-pill cat-food">12/25 晚</span></h3>
+        <div class="info-meta">古坑鄉華山村華山 78-5 號</div>
+        <div class="info-note">招牌咖啡醬燻桶仔雞、手削脆筍麵、狗尾草雞湯（連假建議訂位）。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=華山阿嬤私房菜+古坑" target="_blank" rel="noopener">🧭 導航</a>
+          <a class="act-btn act-tel" href="tel:055900493">📞 05-5900493</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>李排骨酥（崙背總店） <span class="cat-pill cat-food">12/26 午</span></h3>
+        <div class="info-meta">崙背鄉建國路 16 號｜早上～13:30（週一休）</div>
+        <div class="info-note">雲林 100 碗推薦，排骨酥湯配米糕；順吃附近阿火肉圓。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=李排骨酥+崙背鄉建國路16號" target="_blank" rel="noopener">🧭 導航</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>溪湖阿枝羊肉店 <span class="cat-pill cat-food">12/26 晚</span></h3>
+        <div class="info-meta">溪湖鎮忠溪路 226 號｜10:30–20:00（週三休）</div>
+        <div class="info-note">中藥羊肉爐、大圓桌、附停車場。建議 16:40 入座。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=溪湖阿枝羊肉店" target="_blank" rel="noopener">🧭 導航</a>
+          <a class="act-btn act-tel" href="tel:048815372">📞 04-8815372</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Thumb Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" data-tab="tab-plan" onclick="switchTab('tab-plan', this)"><span class="ico">📅</span>行程</button>
+      <button class="bnav-btn" data-tab="tab-map" onclick="switchTab('tab-map', this)"><span class="ico">🗺️</span>地圖</button>
+      <button class="bnav-btn" data-tab="tab-food" onclick="switchTab('tab-food', this)"><span class="ico">🍜</span>美食</button>
+    </div>
+  </nav>
+
+  <script>
+    const CAT_STYLE = {
+      spot:  { color: '#10b981', label: '🌿' },
+      food:  { color: '#f59e0b', label: '🍜' },
+      hotel: { color: '#a855f7', label: '🏨' },
+      home:  { color: '#38bdf8', label: '🏠' }
+    };
+
+    const POIS = [
+      { id: 'zhubei',   name: '竹北（出發／返程）',         day: '12/24 晚 / 12/26 晚', cat: 'home',  lat: 24.8390,  lng: 121.0130, q: '新竹縣竹北市', note: '12/24 晚出發；12/26 預計 19:30 到家。' },
+      { id: 'fengjia',  name: '台中逢甲住宿',               day: '12/24（四）晚',       cat: 'hotel', lat: 24.1788,  lng: 120.6462, q: '逢甲商圈', note: '12/24 晚入住，12/25 10:00 出發。' },
+      { id: 'yunchang', name: '芸彰牧場 虎尾創始店',        day: '12/25 11:30–12:45',  cat: 'food',  lat: 23.7258,  lng: 120.4447, q: '芸彰牧場 虎尾創始店', note: '虎尾鎮光復路 370 號｜溫體牛肉鍋，05-6333825。' },
+      { id: 'towel',    name: '興隆毛巾觀光工廠',           day: '12/25 13:00–14:15',  cat: 'spot',  lat: 23.725125, lng: 120.443386, q: '興隆毛巾觀光工廠', note: '虎尾鎮埒內里84-1號｜免門票，動物蛋糕毛巾與 DIY｜05-6220559。' },
+      { id: 'fufang',   name: '福芳臺菜（斗六午餐備選）',   day: '斗六備選',            cat: 'food',  lat: 23.7068,  lng: 120.5385, q: '福芳臺菜 斗六', note: '南興街 27 號｜創意台菜合菜。' },
+      { id: 'peach',    name: '桃花源餐廳（斗六午餐備選）', day: '斗六備選',            cat: 'food',  lat: 23.7082,  lng: 120.5428, q: '桃花源餐廳 斗六市文化路646巷101號', note: '江浙福州合菜、庭園造景。' },
+      { id: 'honey',    name: '蜜蜂故事館',                 day: '12/25 14:40–15:35',  cat: 'spot',  lat: 23.65889, lng: 120.54083, q: '蜜蜂故事館 雲林縣古坑鄉湳子路88號', note: '免門票，玻璃蜂箱牆與蜂巢霜淇淋。' },
+      { id: 'tunnel',   name: '古坑綠色隧道',               day: '12/25 14:40–15:35',  cat: 'spot',  lat: 23.6445,  lng: 120.5603, q: '古坑綠色隧道', note: '週五無市集，人少好推推車。' },
+      { id: 'cuihua',   name: '古坑翠華會館',               day: '12/25（五）晚',       cat: 'hotel', lat: 23.6388,  lng: 120.5565, q: '古坑翠華會館 雲林縣古坑鄉南昌路6-26號', note: '30 公頃森林腹地與草坪。' },
+      { id: 'rongji',   name: '榮記古早味大腸小腸',         day: '12/25 17:00',        cat: 'food',  lat: 23.6447,  lng: 120.5620, q: '榮記古早味大腸小腸 古坑鄉中山路123號', note: '平日 15:00–18:00，週一休。' },
+      { id: 'grandma',  name: '華山阿嬤私房菜（桃之園）',   day: '12/25 18:00',        cat: 'food',  lat: 23.5975,  lng: 120.5945, q: '華山阿嬤私房菜 古坑鄉華山村78-5號', note: '咖啡醬燻桶仔雞、脆筍麵｜05-5900493。' },
+      { id: 'lee_rib',  name: '李排骨酥（崙背總店）',       day: '12/26 11:30–13:00',  cat: 'food',  lat: 23.7532,  lng: 120.3548, q: '李排骨酥 崙背鄉建國路16號', note: '13:30 收攤；順吃阿火肉圓。' },
+      { id: 'cow_farm', name: '千巧谷牛樂園牧場',           day: '12/26 13:45–15:45',  cat: 'spot',  lat: 23.7608,  lng: 120.3660, q: '千巧谷牛樂園牧場 崙背鄉東興路182之32號', note: '免門票，餵乳牛、沙坑、鮮奶霜淇淋。' },
+      { id: 'azhi',     name: '溪湖阿枝羊肉店',             day: '12/26 16:40–18:00',  cat: 'food',  lat: 23.95317, lng: 120.48605, q: '溪湖阿枝羊肉店 溪湖鎮忠溪路226號', note: '10:30–20:00（週三休）｜04-8815372。' }
+    ];
+
+    const ROUTES = {
+      day1: [[24.1788,120.6462],[23.7258,120.4447],[23.725125,120.443386],[23.65889,120.54083],[23.6445,120.5603],[23.6388,120.5565],[23.6447,120.5620],[23.5975,120.5945]],
+      day2: [[23.6388,120.5565],[23.7532,120.3548],[23.7608,120.3660],[23.95317,120.48605],[24.8390,121.0130]]
+    };
+
+    let map = null;
+    const markerMap = {};
+    const allMarkers = [];
+
+    function initMap() {
+      if (map) return;
+      map = L.map('trip-map', { scrollWheelZoom: true }).setView([23.72, 120.50], 10);
+      L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW', {
+        subdomains: ['0', '1', '2', '3'], attribution: '&copy; Google Maps', maxZoom: 20
+      }).addTo(map);
+      L.polyline(ROUTES.day1, { color: '#38bdf8', weight: 3.5, opacity: 0.88, dashArray: '6, 6' }).addTo(map);
+      L.polyline(ROUTES.day2, { color: '#10b981', weight: 3.5, opacity: 0.9 }).addTo(map);
+
+      POIS.forEach(p => {
+        const st = CAT_STYLE[p.cat] || { color: '#38bdf8', label: '📍' };
+        const icon = L.divIcon({
+          className: 'custom-pin',
+          html: `<div style="width:30px;height:30px;border-radius:50%;background:${st.color};border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;font-size:14px;">${st.label}</div>`,
+          iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14]
+        });
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}`;
+        const m = L.marker([p.lat, p.lng], { icon }).bindPopup(
+          `<div class="pop-title">${p.name}</div><div class="pop-day">${p.day}</div><div class="pop-note">${p.note}</div><a class="pop-nav" href="${gmapsUrl}" target="_blank" rel="noopener">開啟 Google Maps 導航 ↗</a>`
+        );
+        m.poiData = p;
+        m.addTo(map);
+        markerMap[p.id] = m;
+        allMarkers.push(m);
+      });
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (id === 'tab-map') {
+        initMap();
+        setTimeout(() => map.invalidateSize(), 80);
+      }
+    }
+
+    function switchDay(dayId, btn) {
+      document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(dayId).classList.add('active');
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function jumpToMap(poiId) {
+      const mapBtn = document.querySelector('.bnav-btn[data-tab="tab-map"]');
+      switchTab('tab-map', mapBtn);
+      setTimeout(() => {
+        const m = markerMap[poiId];
+        if (m) {
+          map.setView(m.getLatLng(), 14, { animate: true });
+          m.openPopup();
+        }
+      }, 150);
+    }
+
+    function zoomRegion(region, btn) {
+      document.querySelectorAll('#region-btns .fpill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (!map) return;
+      if (region === 'all') map.flyTo([23.95, 120.55], 8, { duration: 0.6 });
+      else if (region === 'douliu') map.flyTo([23.655, 120.56], 12, { duration: 0.6 });
+      else if (region === 'north') map.flyTo([23.84, 120.43], 11, { duration: 0.6 });
+    }
+
+    function filterCat(cat, btn) {
+      document.querySelectorAll('#region-btns .fpill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (!map) return;
+      allMarkers.forEach(m => {
+        if (cat === 'all' || m.poiData.cat === cat) { if (!map.hasLayer(m)) m.addTo(map); }
+        else { if (map.hasLayer(m)) map.removeLayer(m); }
+      });
+    }
+
+  </script>
+</body>
+</html>
