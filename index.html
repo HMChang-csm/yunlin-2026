@@ -489,11 +489,12 @@
 
         <article class="stop-card">
           <div class="stop-top"><span class="time-pill">17:00–17:45</span><span class="cat-pill cat-food">點心</span></div>
-          <div class="stop-title">榮記古早味大腸小腸 ＋ 古坑米糕</div>
-          <div class="stop-desc">60 年老店（中山路 123 號），週一休 <span class="warn-inline">18:00 收攤</span>。</div>
+          <div class="stop-title">榮記古早味大腸小腸 ＋ 古坑芝麻炸雞 ＋ 古坑米糕</div>
+          <div class="stop-desc"><strong>榮記</strong>（中山路 123 號，週一休 <span class="warn-inline">18:00 收攤</span>）；步行 3–5 分即達 <strong>古坑芝麻炸雞</strong>（中正路 70–74 號，古坑郵局斜對面，週二～日 14:00–19:00，招牌芝麻炸雞塊、地瓜薯條，<span class="warn-inline">建議先電訂免等</span>）。</div>
           <div class="stop-actions">
-            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=榮記古早味大腸小腸+古坑" target="_blank" rel="noopener">🧭 導航</a>
-            <a class="act-btn act-tel" href="tel:0927712728">📞 撥電話</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=榮記古早味大腸小腸+古坑" target="_blank" rel="noopener">🧭 榮記導航</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=古坑芝麻炸雞+雲林縣古坑鄉中正路74號" target="_blank" rel="noopener">🧭 芝麻炸雞</a>
+            <a class="act-btn act-tel" href="tel:055825968">📞 預訂炸雞</a>
           </div>
         </article>
 
@@ -734,6 +735,17 @@
       </div>
 
       <div class="info-card">
+        <h3>古坑芝麻炸雞 <span class="cat-pill cat-food">12/25 點心</span></h3>
+        <div class="info-meta">古坑鄉中正路 70–74 號（古坑郵局斜對面）｜週二～日 14:00–19:00（週一休）</div>
+        <div class="info-note">古坑小吃三巨頭之一！招牌芝麻炸雞塊、大雞排、地瓜薯條（建議先致電預訂免等）。</div>
+        <div class="stop-actions" style="margin-top:8px;">
+          <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=古坑芝麻炸雞+雲林縣古坑鄉中正路74號" target="_blank" rel="noopener">🧭 導航</a>
+          <a class="act-btn act-tel" href="tel:055825968">📞 05-5825968</a>
+          <button class="act-btn" onclick="jumpToMap('sesame_chicken')">🗺️ 看地圖</button>
+        </div>
+      </div>
+
+      <div class="info-card">
         <h3>華山阿嬤私房菜（桃之園） <span class="cat-pill cat-food">12/25 晚</span></h3>
         <div class="info-meta">古坑鄉華山村華山 78-5 號</div>
         <div class="info-note">招牌咖啡醬燻桶仔雞、手削脆筍麵、狗尾草雞湯（連假建議訂位）。</div>
@@ -795,6 +807,7 @@
       { id: 'tunnel',   name: '古坑綠色隧道',               day: '12/25 14:50–15:40',  cat: 'spot',  lat: 23.65929, lng: 120.54098, q: '古坑綠色隧道', note: '週五無市集，人少好推推車。' },
       { id: 'cuihua',   name: '古坑翠華會館',               day: '12/25（五）晚',       cat: 'hotel', lat: 23.6388,  lng: 120.5565, q: '古坑翠華會館 雲林縣古坑鄉南昌路6-26號', note: '30 公頃森林腹地與草坪。' },
       { id: 'rongji',   name: '榮記古早味大腸小腸',         day: '12/25 17:00',        cat: 'food',  lat: 23.6447,  lng: 120.5620, q: '榮記古早味大腸小腸 古坑鄉中山路123號', note: '平日 15:00–18:00，週一休。' },
+      { id: 'sesame_chicken', name: '古坑芝麻炸雞',           day: '12/25 17:00',        cat: 'food',  lat: 23.6456,  lng: 120.5625, q: '古坑芝麻炸雞 雲林縣古坑鄉中正路74號', note: '古坑郵局斜對面｜週二～日 14:00–19:00（週一休），招牌芝麻炸雞塊、地瓜薯條｜05-5825968。' },
       { id: 'grandma',  name: '華山阿嬤私房菜（桃之園）',   day: '12/25 18:00',        cat: 'food',  lat: 23.5975,  lng: 120.5945, q: '華山阿嬤私房菜 古坑鄉華山村78-5號', note: '咖啡醬燻桶仔雞、脆筍麵｜05-5900493。' },
       { id: 'lee_rib',      name: '李排骨酥（崙背總店）',       day: '12/26 11:00–12:15',  cat: 'food',  lat: 23.7532,   lng: 120.3548,  q: '李排骨酥 崙背鄉建國路16號', note: '13:30 收攤；順吃阿火肉圓。' },
       { id: 'cow_farm',     name: '千巧谷牛樂園牧場',           day: '12/26 12:30–14:00',  cat: 'spot',  lat: 23.7608,   lng: 120.3660,  q: '千巧谷牛樂園牧場 崙背鄉東興路182之32號', note: '免門票，餵乳牛、沙坑、鮮奶霜淇淋。' },
