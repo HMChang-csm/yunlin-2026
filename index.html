@@ -42,16 +42,24 @@
       border-bottom: 1px solid var(--border);
       padding: 12px 16px 10px;
     }
-    .topbar-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-    .brand-title { font-size: 0.98rem; font-weight: 900; color: #fff; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .topbar-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex-shrink: 0; }
+    .brand-title { font-size: 0.96rem; font-weight: 900; color: #fff; white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
     .date-badge {
       font-size: 0.72rem; font-weight: 800; color: #6ee7b7;
       background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4);
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
     }
+    .theme-btn {
+      cursor: pointer; font-family: inherit; font-size: 0.74rem; font-weight: 800;
+      color: #f8fafc; background: var(--surface-2); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s;
+    }
+    .theme-btn:active { transform: scale(0.95); }
 
     /* Main Content Container */
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 18px; }
@@ -277,7 +285,74 @@
       display: inline-block; background: #0284c7; color: #fff !important;
       font-size: 0.76rem; font-weight: 800; padding: 5px 12px; border-radius: 999px;
     }
+
+    /* Light Theme (White Background) */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    [data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.94); }
+    [data-theme="light"] .brand-title { color: #0f172a; }
+    [data-theme="light"] .date-badge { color: #047857; background: #d1fae5; border-color: #6ee7b7; }
+    [data-theme="light"] .theme-btn { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
+    [data-theme="light"] .seg { background: #e2e8f0; border-color: #cbd5e1; }
+    [data-theme="light"] .seg-btn { color: #475569; }
+    [data-theme="light"] .seg-btn.active { color: #fff; }
+    [data-theme="light"] .day-banner {
+      background: linear-gradient(135deg, #e0f2fe, #d1fae5);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    [data-theme="light"] .day-banner h2 { color: #0f172a; }
+    [data-theme="light"] .day-banner p { color: #334155; }
+    [data-theme="light"] .chip { color: #1e293b; background: rgba(255, 255, 255, 0.85); border-color: rgba(148, 163, 184, 0.4); }
+    [data-theme="light"] .stop-card,
+    [data-theme="light"] .info-card,
+    [data-theme="light"] .day-map-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    [data-theme="light"] .stop-title,
+    [data-theme="light"] .info-card h3 { color: #0f172a; }
+    [data-theme="light"] .stop-desc,
+    [data-theme="light"] .info-note { color: #334155; }
+    [data-theme="light"] .time-pill { color: #047857; background: #d1fae5; border-color: #6ee7b7; }
+    [data-theme="light"] .cat-spot { background: #d1fae5; color: #047857; }
+    [data-theme="light"] .cat-food { background: #fef3c7; color: #b45309; }
+    [data-theme="light"] .cat-hotel { background: #f3e8ff; color: #7e22ce; }
+    [data-theme="light"] .cat-move { background: #e0f2fe; color: #0369a1; }
+    [data-theme="light"] .warn-inline { color: #be123c; background: #ffe4e6; border-color: #fda4af; }
+    [data-theme="light"] .dist-inline { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+    [data-theme="light"] .act-btn { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+    [data-theme="light"] .act-nav { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+    [data-theme="light"] .act-tel { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+    [data-theme="light"] .day-map-card { border-color: rgba(2, 132, 199, 0.28); }
+    [data-theme="light"] .day-map-bar { background: #f8fafc; color: #0f172a; }
+    [data-theme="light"] .day-map-bar .seq { color: #0284c7; }
+    [data-theme="light"] .backup-section {
+      background: linear-gradient(180deg, #fffbeb, #fef3c7);
+      border-color: #f59e0b;
+    }
+    [data-theme="light"] .backup-head { border-bottom-color: rgba(217, 119, 6, 0.28); }
+    [data-theme="light"] .backup-sub { color: #b45309; }
+    [data-theme="light"] .backup-item { background: #ffffff; border-color: rgba(245, 158, 11, 0.38); }
+    [data-theme="light"] .backup-item-title { color: #92400e; }
+    [data-theme="light"] .backup-item-desc { color: #334155; }
+    [data-theme="light"] .backup-nav-btn { color: #b45309; background: #fef3c7; border-color: #fbbf24; }
+    [data-theme="light"] .fpill { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+    [data-theme="light"] .fpill.active { color: #fff; border-color: transparent; }
+    [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.96); }
+    [data-theme="light"] .bnav-btn.active { color: #0284c7; background: rgba(2, 132, 199, 0.12); }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('yunlin2026-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -289,7 +364,10 @@
           <div class="brand-sub">2 歲・4 歲・8 歲｜零折返</div>
         </div>
       </div>
-      <div class="date-badge">12/24–12/26</div>
+      <div class="topbar-right">
+        <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()" aria-label="切換白底或深色模式">☀️ 白底</button>
+        <div class="date-badge">12/24–12/26</div>
+      </div>
     </div>
   </header>
 
@@ -799,7 +877,26 @@
       initDayMap(dayId);
     }
 
+    function syncThemeBtn() {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      btn.textContent = isLight ? '🌙 深色' : '☀️ 白底';
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const nextLight = root.getAttribute('data-theme') !== 'light';
+      if (nextLight) root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      try {
+        localStorage.setItem('yunlin2026-theme', nextLight ? 'light' : 'dark');
+      } catch (e) {}
+      syncThemeBtn();
+    }
+
     window.addEventListener('load', () => {
+      syncThemeBtn();
       initDayMap('d1');
     });
 
