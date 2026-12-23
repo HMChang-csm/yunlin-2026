@@ -138,6 +138,7 @@
     .cat-food { background: rgba(245,158,11,0.16); color: #fcd34d; }
     .cat-hotel { background: rgba(168,85,247,0.16); color: #d8b4fe; }
     .cat-move { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .cat-charge { background: rgba(6,182,212,0.18); color: #67e8f9; }
     .stop-title { font-size: 1.02rem; font-weight: 900; color: #fff; line-height: 1.3; }
     .stop-desc { font-size: 0.87rem; color: #cbd5e1; line-height: 1.55; }
     .warn-inline {
@@ -321,6 +322,7 @@
     [data-theme="light"] .cat-food { background: #fef3c7; color: #b45309; }
     [data-theme="light"] .cat-hotel { background: #f3e8ff; color: #7e22ce; }
     [data-theme="light"] .cat-move { background: #e0f2fe; color: #0369a1; }
+    [data-theme="light"] .cat-charge { background: #cffafe; color: #0e7490; }
     [data-theme="light"] .warn-inline { color: #be123c; background: #ffe4e6; border-color: #fda4af; }
     [data-theme="light"] .dist-inline { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
     [data-theme="light"] .act-btn { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
@@ -410,6 +412,16 @@
           <div class="stop-actions">
             <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=逢甲商圈" target="_blank" rel="noopener">🧭 導航逢甲</a>
             <button class="act-btn" onclick="jumpToMap('fengjia')">🗺️ 在地圖上看</button>
+          </div>
+        </article>
+
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">順路補電</span><span class="cat-pill cat-charge">⚡ 充電站</span></div>
+          <div class="stop-title">台中逢甲周邊充電（Tesla／第三方）</div>
+          <div class="stop-desc"><strong>TAIL 特爾逢甲超充</strong>（福星路 666 號，CCS1/CCS2 24H，逢甲旁）；<strong>Tesla 臺中西屯文心一路</strong>（7 支 250kW，距逢甲約 10 分）。</div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=TAIL特爾台中逢甲超充站+福星路666號" target="_blank" rel="noopener">⚡ TAIL 逢甲</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+臺中西屯文心一路" target="_blank" rel="noopener">⚡ Tesla 西屯</a>
           </div>
         </article>
       </div>
@@ -509,6 +521,21 @@
           </div>
         </article>
 
+        <article class="stop-card">
+          <div class="stop-top"><span class="time-pill">沿途補電</span><span class="cat-pill cat-charge">⚡ 12/25 充電站</span></div>
+          <div class="stop-title">虎尾 ➔ 斗南 ➔ 古坑順路快充</div>
+          <div class="stop-desc">
+            • <strong>Tesla 虎尾清雲一街</strong>（6 支 V4 免停車費，距芸彰 8 分）<br>
+            • <strong>Tesla 斗南大同路</strong>（8 支 250kW）｜<strong>EVOASIS 斗南交流道</strong>（360kW 10 槍）<br>
+            • <strong>iCharging 國3古坑服務區</strong>（350kW CCS1/CCS2，距翠華會館 5–8 分）
+          </div>
+          <div class="stop-actions">
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+雲林虎尾清雲一街" target="_blank" rel="noopener">⚡ Tesla 虎尾</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=EVOASIS+斗南交流道超級綠洲" target="_blank" rel="noopener">⚡ EVOASIS 斗南</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=國道3號古坑服務區+充電站" target="_blank" rel="noopener">⚡ 古坑服務區</a>
+          </div>
+        </article>
+
         <section class="backup-section">
           <div class="backup-head">
             <span class="backup-badge">💡 12/25 備選景點</span>
@@ -602,11 +629,13 @@
 
         <article class="stop-card">
           <div class="stop-top"><span class="time-pill">16:45–18:00</span><span class="cat-pill cat-food">晚餐</span></div>
-          <div class="stop-title">溪湖阿枝羊肉店</div>
-          <div class="stop-desc">距台灣穀堡 <span class="dist-inline">約 15 分</span>。10:30–20:00（週三休），附停車場與大圓桌。提早 16:45 入座避開連假排隊。</div>
+          <div class="stop-title">溪湖阿枝羊肉店（對面即可邊吃邊充 ⚡）</div>
+          <div class="stop-desc">距台灣穀堡 <span class="dist-inline">約 15 分</span>。10:30–20:00（週三休），附停車場與大圓桌。提早 16:45 入座避開連假排隊。<br><strong>⚡ 補電神點：</strong>對面停車場即為 <strong>EVOASIS 溪湖阿枝羊肉超充站</strong>（180kW CCS1/CCS2），吃完滿電北返；開特斯拉也可順路 5 分到 <strong>Tesla 彰化埔心超充</strong>。</div>
           <div class="stop-actions">
             <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=溪湖阿枝羊肉店" target="_blank" rel="noopener">🧭 導航</a>
             <a class="act-btn act-tel" href="tel:048815372">📞 問候位</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=EVOASIS+溪湖阿枝羊肉超充站+忠溪路222號" target="_blank" rel="noopener">⚡ EVOASIS</a>
+            <a class="act-btn act-nav" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+彰化埔心+員鹿路五段338號" target="_blank" rel="noopener">⚡ Tesla 埔心</a>
           </div>
         </article>
 
@@ -665,6 +694,7 @@
         <button class="fpill" onclick="zoomRegion('north', this)">12/26 崙背＆溪湖</button>
         <button class="fpill" onclick="filterCat('spot', this)">🌿 景點</button>
         <button class="fpill" onclick="filterCat('food', this)">🍜 美食</button>
+        <button class="fpill" onclick="filterCat('charge', this)">⚡ 充電站</button>
         <button class="fpill" onclick="filterCat('hotel', this)">🏨 住宿</button>
         <button class="fpill" onclick="filterCat('all', this)">顯示全部</button>
       </div>
@@ -787,10 +817,11 @@
 
   <script>
     const CAT_STYLE = {
-      spot:  { color: '#10b981', label: '🌿' },
-      food:  { color: '#f59e0b', label: '🍜' },
-      hotel: { color: '#a855f7', label: '🏨' },
-      home:  { color: '#38bdf8', label: '🏠' }
+      spot:   { color: '#10b981', label: '🌿' },
+      food:   { color: '#f59e0b', label: '🍜' },
+      charge: { color: '#06b6d4', label: '⚡' },
+      hotel:  { color: '#a855f7', label: '🏨' },
+      home:   { color: '#38bdf8', label: '🏠' }
     };
 
     const POIS = [
@@ -813,7 +844,15 @@
       { id: 'cow_farm',     name: '千巧谷牛樂園牧場',           day: '12/26 12:30–14:00',  cat: 'spot',  lat: 23.7608,   lng: 120.3660,  q: '千巧谷牛樂園牧場 崙背鄉東興路182之32號', note: '免門票，餵乳牛、沙坑、鮮奶霜淇淋。' },
       { id: 'rice_castle',  name: '台灣穀堡（埤頭）',           day: '12/26 14:30–16:00',  cat: 'spot',  lat: 23.870175, lng: 120.459213, q: '台灣穀堡 彰化縣埤頭鄉彰水路二段526號', note: '免門票全室內，米球池、互動投影、爆米香 DIY｜04-8926088。' },
       { id: 'dough_museum', name: '巫家捏麵館（備選）',         day: '12/26 備選',         cat: 'spot',  lat: 23.972123, lng: 120.477883, q: '巫家捏麵館 彰化縣溪湖鎮彰水路四段439巷151號', note: '免費參觀＋捏麵人 DIY（約 NT$150）、小火車溜滑梯｜04-8850227。' },
-      { id: 'azhi',         name: '溪湖阿枝羊肉店',             day: '12/26 16:45–18:00',  cat: 'food',  lat: 23.95317,  lng: 120.48605,  q: '溪湖阿枝羊肉店 溪湖鎮忠溪路226號', note: '10:30–20:00（週三休）｜04-8815372。' }
+      { id: 'azhi',         name: '溪湖阿枝羊肉店',             day: '12/26 16:45–18:00',  cat: 'food',   lat: 23.95317,  lng: 120.48605,  q: '溪湖阿枝羊肉店 溪湖鎮忠溪路226號', note: '10:30–20:00（週三休）｜04-8815372；對面停車場即有 EVOASIS 快充。' },
+      { id: 'chg_tail_fj',  name: '⚡ TAIL 特爾 台中逢甲超充站', day: 'Day 0/1 逢甲補電',  cat: 'charge', lat: 24.17306,  lng: 120.64901,  q: 'TAIL特爾台中逢甲超充站 台中市西屯區福星路666號', note: '第三方｜CCS1/CCS2 24H，就在逢甲商圈旁。' },
+      { id: 'chg_tsl_tc',   name: '⚡ Tesla 超充 臺中西屯文心一路', day: 'Day 0/1 逢甲補電', cat: 'charge', lat: 24.1512,   lng: 120.6458,   q: 'Tesla Supercharger 臺中西屯文心一路', note: 'Tesla｜7 支 250kW 24H，距逢甲約 10 分鐘。' },
+      { id: 'chg_tsl_hw',   name: '⚡ Tesla 超充 雲林虎尾清雲一街', day: '12/25 虎尾補電',  cat: 'charge', lat: 23.7325,   lng: 120.4170,   q: 'Tesla Supercharger 雲林虎尾清雲一街', note: 'Tesla｜6 支 V4 超充，1F 全天免停車費，距芸彰/興隆約 8 分。' },
+      { id: 'chg_tsl_dn',   name: '⚡ Tesla 超充 雲林斗南大同路', day: '12/25 虎尾→古坑',   cat: 'charge', lat: 23.6795,   lng: 120.4795,   q: 'Tesla Supercharger 雲林斗南大同路568巷101-1號', note: 'Tesla｜8 支 250kW 24H，虎尾往古坑順路。' },
+      { id: 'chg_evo_dn',   name: '⚡ EVOASIS 斗南交流道超級綠洲', day: '12/25 虎尾→古坑',  cat: 'charge', lat: 23.6838,   lng: 120.4648,   q: 'EVOASIS 斗南交流道超級綠洲', note: '第三方｜5 樁 10 槍 360kW（CCS1/CCS2）24H，近國1斗南交流道。' },
+      { id: 'chg_ichg_gk',  name: '⚡ iCharging 國3古坑服務區',   day: '12/25 古坑住宿旁',  cat: 'charge', lat: 23.6094,   lng: 120.5461,   q: '國道3號古坑服務區 充電站', note: '第三方｜350kW CCS1×2/CCS2×2（備 TPC 轉接頭），距翠華會館約 5–8 分。' },
+      { id: 'chg_evo_xh',   name: '⚡ EVOASIS 溪湖阿枝羊肉超充站', day: '12/26 邊吃邊充⭐', cat: 'charge', lat: 23.95308,  lng: 120.48578,  q: 'EVOASIS 溪湖阿枝羊肉超充站 彰化縣溪湖鎮忠溪路222號', note: '第三方｜180kW CCS1×2/CCS2×2 24H，就在阿枝羊肉店對面停車場！邊吃邊充最省時。' },
+      { id: 'chg_tsl_px',   name: '⚡ Tesla 超充 彰化埔心',       day: '12/26 溪湖→國1',   cat: 'charge', lat: 23.9522,   lng: 120.5178,   q: 'Tesla Supercharger 彰化埔心 員鹿路五段338號', note: 'Tesla｜24H，距阿枝羊肉店約 5 分，往國1員林交流道順路。' }
     ];
 
     const ROUTES = {
